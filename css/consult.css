@@ -1,0 +1,811 @@
+/* ==========================================
+   Brightside Collective
+   Consultation Page
+========================================== */
+
+:root{
+
+    --sage:#5E674E;
+    --footer:#313130;
+    --sage-light:#A3AE98;
+    --sand:#EAFDF0;
+    --gold:#CEA565;
+    --charcoal:#313130;
+    --white:#FFFFFF;
+
+    --radius:22px;
+
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Lato',sans-serif;
+
+    background:#F8F6F2;
+
+    color:var(--charcoal);
+
+    line-height:1.7;
+
+    overflow-x:hidden;
+
+}
+
+img{
+
+    display:block;
+
+    max-width:100%;
+
+}
+
+a{
+
+    text-decoration:none;
+
+}
+
+ul{
+
+    list-style:none;
+
+}
+
+.container{
+
+    width:min(92%,1200px);
+
+    margin:auto;
+
+}
+
+/* ==========================
+      NAVIGATION
+========================== */
+
+.navbar{
+
+    position:absolute;
+
+    width:100%;
+
+    top:0;
+
+    left:0;
+
+    z-index:100;
+
+    padding:30px 0;
+
+}
+
+.nav-container{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.logo img{
+
+    height:75px;
+
+}
+
+/* ==========================
+         HERO
+========================== */
+
+.consult-hero{
+
+    min-height:100vh;
+
+    display:flex;
+
+    align-items:center;
+
+    padding:170px 0 120px;
+
+    background:
+
+    radial-gradient(circle at top right,
+    rgba(206,165,101,.18),
+    transparent 35%),
+
+    linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #F8F6F2 100%);
+
+}
+
+.consult-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    1fr
+    500px;
+
+    gap:90px;
+
+    align-items:center;
+
+}
+
+/* ==========================
+      LEFT COLUMN
+========================== */
+
+.eyebrow{
+
+    color:var(--gold);
+
+    text-transform:uppercase;
+
+    letter-spacing:3px;
+
+    font-size:.85rem;
+
+    font-weight:700;
+
+    display:inline-block;
+
+    margin-bottom:18px;
+
+}
+
+.consult-content h1{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:4.5rem;
+
+    line-height:1.05;
+
+    color:var(--sage);
+
+    margin-bottom:28px;
+
+}
+
+.consult-content p{
+
+    color:#666;
+
+    font-size:1.12rem;
+
+    max-width:620px;
+
+}
+
+.benefits{
+
+    margin-top:38px;
+
+}
+
+.benefits li{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    margin-bottom:16px;
+
+    font-size:1.05rem;
+
+    color:#555;
+
+    font-weight:600;
+
+}
+
+.benefits i{
+
+    color:var(--gold);
+
+    font-size:1.15rem;
+
+}
+
+/* ==========================================
+        CONSULTATION CARD
+========================================== */
+
+.consult-card{
+
+    background:#FFFFFF;
+
+    border-radius:30px;
+
+    padding:50px;
+
+    box-shadow:
+    0 30px 70px rgba(0,0,0,.08);
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.consult-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:6px;
+
+    background:linear-gradient(
+        90deg,
+        var(--gold),
+        #E7C17F
+    );
+
+}
+
+.card-tag{
+
+    display:inline-block;
+
+    background:rgba(206,165,101,.12);
+
+    color:var(--gold);
+
+    padding:8px 16px;
+
+    border-radius:999px;
+
+    font-size:.8rem;
+
+    font-weight:700;
+
+    letter-spacing:2px;
+
+    text-transform:uppercase;
+
+    margin-bottom:22px;
+
+}
+
+.consult-card h2{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:2.35rem;
+
+    color:var(--sage);
+
+    line-height:1.2;
+
+    margin-bottom:18px;
+
+}
+
+.consult-card p{
+
+    color:#666;
+
+    margin-bottom:35px;
+
+}
+
+/* ==========================================
+              FORM
+========================================== */
+
+.form-group{
+
+    margin-bottom:22px;
+
+}
+
+.form-group label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    font-weight:700;
+
+    color:var(--charcoal);
+
+}
+
+.form-group input{
+
+    width:100%;
+
+    height:58px;
+
+    padding:0 18px;
+
+    border:1px solid #DDD;
+
+    border-radius:14px;
+
+    background:#FAFAFA;
+
+    font-size:1rem;
+
+    transition:.3s;
+
+}
+
+.form-group input:focus{
+
+    outline:none;
+
+    border-color:var(--gold);
+
+    background:#FFF;
+
+    box-shadow:
+    0 0 0 4px rgba(206,165,101,.15);
+
+}
+
+/* ==========================================
+             BUTTON
+========================================== */
+
+.btn-primary{
+
+    width:100%;
+
+    height:60px;
+
+    border:none;
+
+    border-radius:999px;
+
+    cursor:pointer;
+
+    background:var(--gold);
+
+    color:#FFF;
+
+    font-size:1rem;
+
+    font-weight:700;
+
+    transition:.35s;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:12px;
+
+    margin-top:10px;
+
+}
+
+.btn-primary:hover{
+
+    background:var(--sage);
+
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 18px 35px rgba(94,103,78,.25);
+
+}
+
+.privacy{
+
+    margin-top:24px;
+
+    color:#666;
+
+    font-size:.92rem;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+}
+
+.privacy i{
+
+    color:var(--gold);
+
+}
+
+/* ==========================================
+        NEXT STEPS SECTION
+========================================== */
+
+.steps{
+
+    padding:120px 0;
+
+    background:#FDFBF7;
+
+}
+
+.section-heading{
+
+    text-align:center;
+
+    max-width:760px;
+
+    margin:0 auto 70px;
+
+}
+
+.section-heading span{
+
+    display:inline-block;
+
+    color:var(--gold);
+
+    text-transform:uppercase;
+
+    letter-spacing:3px;
+
+    font-size:.82rem;
+
+    font-weight:700;
+
+    margin-bottom:18px;
+
+}
+
+.section-heading h2{
+
+    font-family:'Cormorant Garamond',serif;
+
+    color:var(--sage);
+
+    font-size:3.2rem;
+
+    margin-bottom:18px;
+
+}
+
+.section-heading p{
+
+    color:#666;
+
+    font-size:1.08rem;
+
+}
+
+/* ==========================
+        STEP CARDS
+========================== */
+
+.steps-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:30px;
+
+}
+
+.step-card{
+
+    background:#FFFFFF;
+
+    padding:45px 35px;
+
+    border-radius:24px;
+
+    text-align:center;
+
+    box-shadow:
+        0 20px 45px rgba(0,0,0,.06);
+
+    transition:.35s;
+
+    position:relative;
+
+}
+
+.step-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:
+        0 30px 60px rgba(94,103,78,.15);
+
+}
+
+.step-number{
+
+    width:70px;
+
+    height:70px;
+
+    margin:0 auto 28px;
+
+    border-radius:50%;
+
+    background:linear-gradient(
+        135deg,
+        var(--gold),
+        #E8C27E
+    );
+
+    color:#FFFFFF;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:1.5rem;
+
+    font-weight:700;
+
+    box-shadow:
+        0 10px 25px rgba(206,165,101,.35);
+
+}
+
+.step-card h3{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:2rem;
+
+    color:var(--sage);
+
+    margin-bottom:18px;
+
+}
+
+.step-card p{
+
+    color:#666;
+
+    line-height:1.8;
+
+    font-size:1rem;
+
+}
+
+/* ==========================================
+        FOOTER
+========================================== */
+
+footer{
+
+    background:var(--footer);
+
+    color:#FFF;
+
+    padding:80px 0;
+
+}
+
+.footer-content{
+
+    text-align:center;
+
+    max-width:700px;
+
+    margin:auto;
+
+}
+
+.footer-logo{
+
+    width:200px;
+
+    margin:0 auto 25px;
+
+}
+
+.footer-content p{
+
+    color:rgba(255,255,255,.82);
+
+    line-height:1.9;
+
+    margin-bottom:35px;
+
+    font-size:1rem;
+
+}
+
+.footer-content small{
+
+    color:rgba(255,255,255,.65);
+
+    letter-spacing:.5px;
+
+}
+
+/* ==========================================
+      SIMPLE FADE ANIMATION
+========================================== */
+
+.fade-up{
+
+    animation:fadeUp .8s ease both;
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(30px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ==========================================
+        RESPONSIVE
+========================================== */
+
+@media(max-width:1100px){
+
+    .consult-grid{
+
+        grid-template-columns:1fr;
+
+        gap:70px;
+
+    }
+
+    .consult-content{
+
+        text-align:center;
+
+    }
+
+    .consult-content p{
+
+        margin:auto;
+
+    }
+
+    .benefits{
+
+        display:inline-block;
+
+        text-align:left;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .navbar{
+
+        padding:20px 0;
+
+    }
+
+    .logo img{
+
+        height:52px;
+
+    }
+
+    .consult-hero{
+
+        padding:140px 0 80px;
+
+    }
+
+    .consult-content h1{
+
+        font-size:3rem;
+
+    }
+
+    .consult-card{
+
+        padding:35px;
+
+    }
+
+    .consult-card h2{
+
+        font-size:2rem;
+
+    }
+
+    .steps{
+
+        padding:90px 0;
+
+    }
+
+    .steps-grid{
+
+        grid-template-columns:1fr;
+
+        gap:24px;
+
+    }
+
+    .section-heading h2{
+
+        font-size:2.5rem;
+
+    }
+
+}
+
+@media(max-width:480px){
+
+    .container{
+
+        width:92%;
+
+    }
+
+    .consult-content h1{
+
+        font-size:2.4rem;
+
+    }
+
+    .consult-card{
+
+        padding:28px;
+
+        border-radius:22px;
+
+    }
+
+    .btn-primary{
+
+        height:56px;
+
+        font-size:.95rem;
+
+    }
+
+    .step-card{
+
+        padding:35px 28px;
+
+    }
+
+}

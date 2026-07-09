@@ -1,0 +1,975 @@
+/* ==========================================
+   Brightside Collective
+   Booking Page
+========================================== */
+
+:root{
+
+    --sage:#5E674E;
+    --sage-light:#A3AE98;
+    --sand:#F8F6F2;
+    --gold:#CEA565;
+    --charcoal:#313130;
+    --white:#FFFFFF;
+
+    --radius:22px;
+
+}
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    font-family:'Lato',sans-serif;
+
+    background:var(--sand);
+
+    color:var(--charcoal);
+
+    line-height:1.7;
+
+    overflow-x:hidden;
+
+}
+
+img{
+
+    display:block;
+    max-width:100%;
+
+}
+
+a{
+
+    text-decoration:none;
+
+}
+
+.container{
+
+    width:min(92%,1200px);
+
+    margin:auto;
+
+}
+
+
+
+/* ==========================================
+            NAVIGATION
+========================================== */
+
+.navbar{
+
+    position:absolute;
+
+    width:100%;
+
+    top:0;
+
+    left:0;
+
+    z-index:100;
+
+    padding:30px 0;
+
+}
+
+.nav-container{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.logo img{
+
+    height:75px;
+
+}
+
+
+
+/* ==========================================
+        WHAT TO EXPECT
+========================================== */
+
+.benefits-section{
+
+    padding:110px 0;
+
+    background:#FCFBF8;
+
+}
+
+.section-heading{
+
+    text-align:center;
+
+    max-width:760px;
+
+    margin:0 auto 70px;
+
+}
+
+.section-heading span{
+
+    display:inline-block;
+
+    color:var(--gold);
+
+    text-transform:uppercase;
+
+    letter-spacing:3px;
+
+    font-size:.82rem;
+
+    font-weight:700;
+
+    margin-bottom:18px;
+
+}
+
+.section-heading h2{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:3.2rem;
+
+    color:var(--sage);
+
+    line-height:1.2;
+
+}
+
+.benefits-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:32px;
+
+}
+
+.benefit-card{
+
+    background:#FFFFFF;
+
+    padding:55px 40px;
+
+    border-radius:26px;
+
+    text-align:center;
+
+    box-shadow:
+
+        0 18px 45px rgba(0,0,0,.06);
+
+    transition:.35s ease;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.benefit-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    top:0;
+
+    width:100%;
+
+    height:5px;
+
+    background:linear-gradient(
+
+        90deg,
+
+        var(--gold),
+
+        #E7C27F
+
+    );
+
+}
+
+.benefit-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:
+
+        0 28px 60px rgba(94,103,78,.12);
+
+}
+
+.benefit-card i{
+
+    width:78px;
+
+    height:78px;
+
+    margin:0 auto 28px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:1.7rem;
+
+    color:#FFF;
+
+    background:linear-gradient(
+
+        135deg,
+
+        var(--gold),
+
+        #E5BE74
+
+    );
+
+    box-shadow:
+
+        0 12px 30px rgba(206,165,101,.35);
+
+}
+
+.benefit-card h3{
+
+    font-family:'Cormorant Garamond',serif;
+
+    color:var(--sage);
+
+    font-size:2rem;
+
+    margin-bottom:18px;
+
+}
+
+.benefit-card p{
+
+    color:#666;
+
+    line-height:1.8;
+
+    font-size:1rem;
+
+}
+
+/* ==========================================
+            CALENDAR
+========================================== */
+
+.calendar-section{
+
+    padding:120px 0;
+
+    background:#F4F1EA;
+
+}
+
+.calendar-card{
+
+    background:#FFFFFF;
+
+    border-radius:30px;
+
+    padding:60px;
+
+    box-shadow:
+        0 30px 70px rgba(0,0,0,.08);
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.calendar-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:6px;
+
+    background:linear-gradient(
+        90deg,
+        var(--gold),
+        #E8C27E
+    );
+
+}
+
+.calendar-card h2{
+
+    font-family:'Cormorant Garamond',serif;
+
+    color:var(--sage);
+
+    font-size:2.8rem;
+
+    text-align:center;
+
+    margin-bottom:16px;
+
+}
+
+.calendar-card p{
+
+    text-align:center;
+
+    color:#666;
+
+    margin-bottom:45px;
+
+    font-size:1.05rem;
+
+}
+
+
+
+/* ==========================================
+        CALENDLY CONTAINER
+========================================== */
+
+.calendar-placeholder{
+
+    width:100%;
+
+    min-height:700px;
+
+    border:2px dashed rgba(206,165,101,.35);
+
+    border-radius:22px;
+
+    background:linear-gradient(
+        180deg,
+        #FFFFFF,
+        #FCFBF8
+    );
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    color:var(--sage);
+
+    font-size:1.2rem;
+
+    font-weight:700;
+
+}
+
+
+
+/* ==========================================
+        WHEN CALENDLY IS ADDED
+========================================== */
+
+.calendly-inline-widget{
+
+    width:100%;
+
+    min-height:720px;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+}
+
+/* ==========================================
+                FOOTER
+========================================== */
+
+footer{
+
+    background:var(--charcoal);
+
+    color:#FFF;
+
+    padding:80px 0;
+
+}
+
+.footer-content{
+
+    text-align:center;
+
+    max-width:700px;
+
+    margin:auto;
+
+}
+
+.footer-logo{
+
+    width:95px;
+
+    margin:0 auto 25px;
+
+}
+
+.footer-content p{
+
+    color:rgba(255,255,255,.82);
+
+    font-size:1rem;
+
+    line-height:1.9;
+
+    margin-bottom:30px;
+
+}
+
+.footer-content small{
+
+    color:rgba(255,255,255,.65);
+
+    letter-spacing:.5px;
+
+}
+
+
+
+/* ==========================================
+            FADE ANIMATION
+========================================== */
+
+.fade-up{
+
+    animation:fadeUp .8s ease both;
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(30px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+/* ==========================================
+              HERO
+========================================== */
+
+.booking-hero{
+
+    position:relative;
+
+    overflow:hidden;
+
+    padding:150px 0 90px;
+
+    background:
+    radial-gradient(circle at top right,
+    rgba(206,165,101,.15),
+    transparent 35%),
+
+    radial-gradient(circle at bottom left,
+    rgba(94,103,78,.08),
+    transparent 45%),
+
+    linear-gradient(
+    180deg,
+    #FFFFFF,
+    #F8F6F2);
+
+}
+
+.hero-grid{
+
+    display:grid;
+
+    grid-template-columns:1.1fr .9fr;
+
+    gap:80px;
+
+    align-items:center;
+
+}
+
+.hero-content{
+
+    position:relative;
+
+    z-index:5;
+
+}
+
+.eyebrow{
+
+    display:inline-block;
+
+    color:var(--gold);
+
+    font-size:.82rem;
+
+    font-weight:700;
+
+    letter-spacing:3px;
+
+    text-transform:uppercase;
+
+    margin-bottom:22px;
+
+}
+
+.hero-content h1{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:4.5rem;
+
+    line-height:1.08;
+
+    color:var(--sage);
+
+    margin-bottom:28px;
+
+}
+
+.hero-content p{
+
+    color:#666;
+
+    font-size:1.12rem;
+
+    line-height:1.9;
+
+    max-width:620px;
+
+}
+
+
+
+/* ==============================
+        Checklist
+================================ */
+
+.hero-checklist{
+
+    margin-top:45px;
+
+    display:grid;
+
+    gap:18px;
+
+}
+
+.check-item{
+
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:16px;
+
+}
+
+.check-item i{
+
+    color:var(--gold);
+
+    font-size:1.2rem;
+
+    margin-top:4px;
+
+}
+
+.check-item span{
+
+    color:#555;
+
+    line-height:1.8;
+
+}
+
+
+
+/* ==============================
+        RIGHT SIDE
+================================ */
+
+.hero-visual{
+
+    display:flex;
+
+    justify-content:center;
+
+    position:relative;
+
+}
+
+.guide-stack{
+
+    position:relative;
+
+    width:420px;
+
+    height:600px;
+
+}
+
+
+
+/* ==============================
+        Guide Mockup
+================================ */
+
+.guide-card{
+
+    position:absolute;
+
+    top:0;
+
+    left:20px;
+
+    width:330px;
+
+    border-radius:26px;
+
+    overflow:hidden;
+
+    background:#FFF;
+
+    box-shadow:
+
+    0 35px 80px rgba(0,0,0,.15);
+
+    transform:
+
+    rotate(-6deg);
+
+    animation:
+
+    floatGuide 5s ease-in-out infinite;
+
+}
+
+.guide-card img{
+
+    width:100%;
+
+    display:block;
+
+}
+
+
+
+/* ==============================
+        Floating Card
+================================ */
+
+.session-card{
+
+    position:absolute;
+
+    right:-10px;
+
+    bottom:15px;
+
+    width:260px;
+
+    background:#FFF;
+
+    padding:28px;
+
+    border-radius:22px;
+
+    box-shadow:
+
+    0 25px 60px rgba(0,0,0,.12);
+
+    animation:
+
+    floatCard 5s ease-in-out infinite;
+
+}
+
+.card-label{
+
+    display:inline-block;
+
+    color:var(--gold);
+
+    font-size:.72rem;
+
+    letter-spacing:2px;
+
+    font-weight:700;
+
+    margin-bottom:14px;
+
+}
+
+.session-card h3{
+
+    font-family:'Cormorant Garamond',serif;
+
+    color:var(--sage);
+
+    font-size:1.8rem;
+
+    margin-bottom:20px;
+
+}
+
+.session-card ul{
+
+    list-style:none;
+
+}
+
+.session-card li{
+
+    display:flex;
+
+    gap:12px;
+
+    align-items:flex-start;
+
+    margin-bottom:14px;
+
+    color:#555;
+
+    line-height:1.6;
+
+}
+
+.session-card i{
+
+    color:var(--gold);
+
+    margin-top:4px;
+
+}
+
+
+
+/* ==============================
+        Floating Animation
+================================ */
+
+@keyframes floatGuide{
+
+    0%,100%{
+
+        transform:
+        rotate(-6deg)
+        translateY(0);
+
+    }
+
+    50%{
+
+        transform:
+        rotate(-6deg)
+        translateY(-12px);
+
+    }
+
+}
+
+@keyframes floatCard{
+
+    0%,100%{
+
+        transform:
+        translateY(0);
+
+    }
+
+    50%{
+
+        transform:
+        translateY(10px);
+
+    }
+
+}
+
+/* ==========================================
+        BOOKING REASSURANCE
+========================================== */
+
+.booking-reassurance{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:18px;
+
+    flex-wrap:wrap;
+
+    margin-bottom:35px;
+
+}
+
+.reassurance-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:12px 20px;
+
+    border-radius:999px;
+
+    background:#FCFBF8;
+
+    border:1px solid rgba(206,165,101,.18);
+
+    color:var(--sage);
+
+    font-size:.95rem;
+
+    font-weight:600;
+
+}
+
+.reassurance-item i{
+
+    color:var(--gold);
+
+    font-size:1rem;
+
+}
+
+
+/* ==============================
+        Responsive
+================================ */
+
+@media(max-width:1100px){
+
+.hero-grid{
+
+grid-template-columns:1fr;
+
+text-align:center;
+
+gap:70px;
+
+}
+
+.hero-content{
+
+margin:auto;
+
+}
+
+.hero-content p{
+
+margin:auto;
+
+}
+
+.hero-checklist{
+
+max-width:520px;
+
+margin:45px auto 0;
+
+text-align:left;
+
+}
+
+.hero-visual{
+
+order:-1;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.booking-hero{
+
+padding:150px 0 90px;
+
+}
+
+.hero-content h1{
+
+font-size:3.2rem;
+
+}
+
+.guide-stack{
+
+width:330px;
+
+height:500px;
+
+}
+
+.guide-card{
+
+width:240px;
+
+}
+
+.session-card{
+
+width:220px;
+
+padding:22px;
+
+}
